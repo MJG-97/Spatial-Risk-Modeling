@@ -1,4 +1,4 @@
-# ======= CHARGEMENT DES PACKAGES NECESSAIRES ======= #
+# ======= LOADING REQUIRED PACKAGES ======= #
 library(SpatialEpi)
 library(readxl)
 library(dplyr)
@@ -27,24 +27,24 @@ library(cols4all)
 
 tmap_mode("plot")
 
-######## Les jeux de données #######
-# Le jeu de données du secteur socio-démographique
+######## Datasets #######
+# Socio-demographic sector dataset
 socio = read.csv("secteur-socio-demo.csv", check.names = FALSE, row.names = 1)
-# Le jeu de données de secteur santé
+# Health sector dataset
 sante = read.csv("secteur-sante.csv", row.names = 1)
-# Le jeu de données du secteur hydrique
+# Water sector dataset
 hydrique = read.csv("secteur-hydrique.csv", row.names = 1)
-# Le jeu de données du secteur des arboviroses
+# Arbovirus sector dataset
 moustique = read.csv("secteur-moustique.csv", row.names = 1) 
 
 
 mdo = read.csv("mdo_supporting.csv")
 
 
-######## Modélisation bayésienne des maladies #######
-# Diphtérie
+######## Bayesian modeling of diseases #######
+# Dengue
 mdo$cas.dengue = sante$cas.dengue
-# Corrplot : corrélation des variables
+# Corrplot: variable correlations
 corrplot::corrplot(cor(mdo[,-c(1, 4)]), type = "upper")
 
 
@@ -65,42 +65,42 @@ map$nom.commune = nom
 d = mdo %>%
   left_join(map, by = "nom.commune") 
 
-# On estime le nombre de cas attendu
+# Estimating expected number of cases
 E = expected(population = d$pop.totale,cases = d$cas.dengue, n.strata =1)
 
-# On ajoute les cas attendus à d qui contient les identifiants des Communes
+# Adding expected cases to d which contains commune identifiers
 d$E = E
 map = d
 
-# On fusionne map et d
+# Merging map and d
 map = st_as_sf(map)
 
-# La matrice des voisinages est construit
+# Building neighborhood matrix
 nb = poly2nb(map)
 
 nb2INLA("map.adj", nb)
 g = inla.read.graph(filename = "map.adj")
 
-# ui et vi (effets spatial et aléatoire)
+# ui and vi (spatial and random effects)
 map$re_u = 1:nrow(map)
 map$re_v = 1:nrow(map)
 
-# Les covariables
+# Covariates
 covars = names(mdo[,-c(1,4,12)])
 
-# La formule pour la modélisation
+# Formula for modeling
 formula1 = as.formula(paste0("cas.dengue ~ ", 
                              paste(covars, collapse = " + "),
                              " + f(re_u, model = 'bym2', graph = g, scale.model = TRUE)"))
 
-# Modèle de Poisson
+# Poisson model
 res = inla(formula1, family = "poisson ", data = map, E = E,
            control.predictor = list(compute = TRUE), scale = TRUE,
            control.compute = list(return.marginals.predictor = TRUE, waic=TRUE, dic = TRUE))
 
 fixed = res$summary.fixed
 
-# Créer un tableau avec les colonnes principales
+# Creating table with main columns
 fixed_table = fixed %>%
   as.data.frame() %>%
   select(mean, sd, `0.025quant`, `0.975quant`) %>%
@@ -110,9 +110,9 @@ fixed_table = fixed %>%
     `2.5 %` = `0.025quant`,
     `97.5 %` = `0.975quant`
   ) %>%
-  mutate(across(where(is.numeric), ~round(., 3)))  # arrondir à 3 décimales
+  mutate(across(where(is.numeric), ~round(., 3)))  # rounding to 3 decimals
 
-# Option LaTeX
+# LaTeX option
 kable(fixed_table, format = "latex", booktabs = TRUE,
       caption = "Fixed Effects from Bayesian Hierarchical Model")
 
@@ -121,22 +121,22 @@ covariates_significatives = rownames(fixed)[
     rownames(fixed) != "(Intercept)"
 ]
 
-# Risque relatif et IC 95%
+# Relative risk and 95% CI
 map$RR = res$summary.fitted.values[, "mean"]
 # lower and upper limits 95% CI
 map$LL = res$summary.fitted.values[, "0.025quant"]
 map$UL = res$summary.fitted.values[, "0.975quant"]
 
-# Probabilités de dépassement pour toutes les communes
+# Exceedance probabilities for all communes
 c = 1
 map$exc = sapply(res$marginals.fitted.values,
                  FUN = function(marg){1 - inla.pmarginal(q = c, marginal = marg)})
 
-# Carte RR contact
+# RR map
 map_RR = tm_shape(map) +
   tm_polygons(
     col = "RR",       
-    palette = "Reds",   # palette rouge pour visualiser le risque
+    palette = "Reds",   # red palette for visualizing risk
     border.col = "white",
     lwd = 0.3,
     title = "RR"
@@ -148,17 +148,17 @@ map_RR = tm_shape(map) +
   ) +
   tm_layout(
     legend.outside = TRUE,
-    frame = TRUE,        # met un cadre autour de la carte
-    frame.lwd = 2,       # épaisseur du cadre
-    frame.col = "red"    # couleur du cadre
+    frame = TRUE,        # adds a frame around the map
+    frame.lwd = 2,       # frame thickness
+    frame.col = "red"    # frame color
   )
 
 
-# Proba dépassement
+# Exceedance probability
 map_exc = tm_shape(map) +
   tm_polygons(
     col = "exc",    
-    palette = "Reds",   # palette rouge pour visualiser le risque
+    palette = "Reds",   # red palette for visualizing risk
     border.col = "white",
     lwd = 0.3,
     title = "P(RR > 1)"
@@ -170,9 +170,9 @@ map_exc = tm_shape(map) +
   ) +
   tm_layout(
     legend.outside = TRUE,
-    frame = TRUE,        # met un cadre autour de la carte
-    frame.lwd = 2,       # épaisseur du cadre
-    frame.col = "red"    # couleur du cadre
+    frame = TRUE,        # adds a frame around the map
+    frame.lwd = 2,       # frame thickness
+    frame.col = "red"    # frame color
   )
 
 
@@ -181,7 +181,7 @@ map$risk_significant <- ifelse(map$exc > 0.8, "High",
                                       "Not significant"))
 map$risk_significant = as.factor(map$risk_significant)
 
-# Carte des risques significatifs
+# Significant risk map
 map_sig <- tm_shape(map) +
   tm_polygons(col = "risk_significant",
               palette = c("Low" = "blue",
