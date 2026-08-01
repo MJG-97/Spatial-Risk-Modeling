@@ -867,7 +867,7 @@ mdo = socio.disc %>%
 
 
 # Waterborne diseases 1
-mdo$cas.hydrique1 = (sante$cas.palu + sante$cas.hydrique + sante$cas.hepa + sante$cas.lepto)
+mdo$cas.hydrique1 = (sante$cas.hydrique + sante$cas.hepa + sante$cas.lepto)
 
 
 Mayotte = st_read("Mayotte/976_Commune.shp", options = "ENCODING=ISO-8859-1")
