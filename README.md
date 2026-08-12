@@ -253,7 +253,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	issn = {1877-5853},
 	shorttitle = {Bayesian hierarchical spatial models},
 	doi = {10.1016/j.sste.2019.100301},
-	abstract = {This report presents a new implementation of the Besag-York-Mollié (BYM) model in Stan, a probabilistic programming platform which does full Bayesian inference using Hamiltonian Monte Carlo (HMC). We review the spatial auto-correlation models used for areal data and disease risk mapping, and describe the corresponding Stan implementations. We also present a case study using Stan to fit a BYM model for motor vehicle crashes injuring school-age pedestrians in New York City from 2005 to 2014 localized to census tracts. Stan efficiently fit our multivariable BYM model having a large number of observations (n=2095 census tracts) with small outcome counts {\textless} 10 in the majority of tracts. Our findings reinforced that neighborhood income and social fragmentation are significant correlates of school-age pedestrian injuries. We also observed that nationally-available census tract estimates of commuting methods may serve as a useful indicator of underlying pedestrian densities.},
 	language = {eng},
 	journal = {Spatial and Spatio-Temporal Epidemiology},
 	author = {Morris, Mitzi and Wheeler-Martin, Katherine and Simpson, Dan and Mooney, Stephen J. and Gelman, Andrew and DiMaggio, Charles},
@@ -261,7 +260,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	year = {2019},
 	pmid = {31677766},
 	pmcid = {PMC6830524},
-	keywords = {Accidents, Traffic, Bayes Theorem, Bayesian inference, Besag-York-Mollié model, Humans, Intrinsic conditional auto-regressive model, Models, Statistical, New York City, Pedestrian injuries, Probabilistic programming, Spatial Analysis, Stan},
 	pages = {100301},
 }
 
@@ -269,7 +267,6 @@ This book will be helpful to researchers from different areas with some backgrou
 @misc{yartsev_standardised_nodate,
 	title = {The {Standardised} {Mortality} {Ratio} ({SMR}) {\textbar} {Deranged} {Physiology}},
 	url = {https://derangedphysiology.com/main/required-reading/decision-making/Chapter-213/standardised-mortality-ratio-smr},
-	abstract = {At a basic level, the SMR is a measure of how good your unit is at preventing acute illnesses from killing patients. This seems like an important metric, and},
 	language = {en},
 	urldate = {2026-02-26},
 	author = {Yartsev, Alex},
@@ -282,7 +279,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	issn = {2405-8440},
 	url = {https://www.sciencedirect.com/science/article/pii/S2405844015302942},
 	doi = {10.1016/j.heliyon.2015.e00048},
-	abstract = {Background. The healthy worker effect (HWE) is a source of bias in occupational studies of mortality among workers caused by use of comparative disease rates based on public data, which include mortality of unhealthy members of the public who are screened out of the workplace. For the US astronaut corp, the HWE is assumed to be strong due to the rigorous medical selection and surveillance. This investigation focused on the effect of correcting for HWE on projected lifetime risk estimates for radiation-induced cancer mortality and incidence. Methods. We performed radiation-induced cancer risk assessment using Poisson regression of cancer mortality and incidence rates among Hiroshima and Nagasaki atomic bomb survivors. Regression coefficients were used for generating risk coefficients for the excess absolute, transfer, and excess relative models. Excess lifetime risks (ELR) for radiation exposure and baseline lifetime risks (BLR) were adjusted for the HWE using standardized mortality ratios (SMR) for aviators and nuclear workers who were occupationally exposed to ionizing radiation. We also adjusted lifetime risks by cancer mortality misclassification among atomic bomb survivors. Results. For all cancers combined (“Nonleukemia”), the effect of adjusting the all-cause hazard rate by the simulated quantiles of the all-cause SMR resulted in a mean difference (not percent difference) in ELR of 0.65\% and mean difference of 4\% for mortality BLR, and mean change of 6.2\% in BLR for incidence. The effect of adjusting the excess (radiation-induced) cancer rate or baseline cancer hazard rate by simulated quantiles of cancer-specific SMRs resulted in a mean difference of −1.2\% in the all-cancer mortality ELR and mean difference of −6.4\% in the mortality BLR. Whereas for incidence, the effect of adjusting by cancer-specific SMRs resulted in a mean change of −14.4\% for the all-cancer BLR. Only cancer mortality risks were adjusted by simulated quantiles for misclassification, and results indicate a mean change of 1.1\% for all-cancer mortality ELR, while the mean change in the all-cancer PC was approximately 4\% for males and 6\% for females. Conclusions. The typical life table approach for projecting lifetime risk of radiation-induced cancer mortality and incidence for astronauts and radiation workers can be improved by adjusting for HWE while simulating the uncertainty of input rates, input excess risk coefficients, and bias correction factors during multiple Monte Carlo realizations of the life table.},
 	number = {4},
 	urldate = {2026-02-26},
 	journal = {Heliyon},
@@ -291,7 +287,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	year = {2015},
 	keywords = {Epidemiology of cancer, Mathematical simulation, Radiation biology},
 	pages = {e00048},
-	file = {Full Text PDF:C\:\\Users\\miche\\Zotero\\storage\\NVVIS56F\\Peterson et Kovyrshina - 2015 - Adjustment of lifetime risks of space radiation-induced cancer by the healthy worker effect and canc.pdf:application/pdf;ScienceDirect Snapshot:C\:\\Users\\miche\\Zotero\\storage\\75GK7TX7\\S2405844015302942.html:text/html},
 }
 
 
@@ -301,7 +296,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	issn = {0323-3847},
 	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC3040294/},
 	doi = {10.1002/bimj.200900209},
-	abstract = {We propose a Bayesian approach to multiple testing in disease mapping. This study was motivated by a real example regarding the mortality rate for lung cancer, males, in the Tuscan region (Italy). The data are relative to the period 1995–1999 for 287 municipalities. We develop a tri-level hierarchical Bayesian model to estimate for each area the posterior classification probability that is the posterior probability that the municipality belongs to the set of non-divergent areas. We show also the connections of our model with the false discovery rate approach. Posterior classification probabilities are used to explore areas at divergent risk from the reference while controlling for multiple testing. We consider both the Poisson-Gamma and the Besag, York and Mollié model to account for extra Poisson variability in our Bayesian formulation. Posterior inference on classification probabilities is highly dependent on the choice of the prior. We perform a sensitivity analysis and suggest how to rely on subject-specific information to derive informative a priori distributions. Hierarchical Bayesian models provide a sensible way to model classification probabilities in the context of disease mapping.},
 	number = {6},
 	urldate = {2026-02-26},
 	journal = {Biometrical Journal. Biometrische Zeitschrift},
@@ -319,9 +313,7 @@ This book will be helpful to researchers from different areas with some backgrou
 	issn = {0964-1998, 1467-985X},
 	url = {http://arxiv.org/abs/2403.00639},
 	doi = {10.1093/jrsssa/qnae142},
-	abstract = {Label bias occurs when the outcome of interest is not directly observable and instead, modeling is performed with proxy labels. When the difference between the true outcome and the proxy label is correlated with predictors, this can yield systematic disparities in predictions for different groups of interest. We propose Bayesian hierarchical measurement models to address these issues. When strong prior information about the measurement process is available, our approach improves accuracy and helps with algorithmic fairness. If prior knowledge is limited, our approach allows assessment of the sensitivity of predictions to the unknown specifications of the measurement process. This can help practitioners gauge if enough substantive information is available to guarantee the desired accuracy and avoid disparate predictions when using proxy outcomes. We demonstrate our approach through practical examples.},
 	number = {1},
-	urldate = {2026-02-26},
 	journal = {Journal of the Royal Statistical Society Series A: Statistics in Society},
 	author = {Mikhaeil, Jonas and Gelman, Andrew and Greengard, Philip},
 	month = jan,
@@ -362,7 +354,6 @@ This book will be helpful to researchers from different areas with some backgrou
 	issn = {1572-9052},
 	url = {https://link.springer.com/article/10.1007/BF00116466},
 	doi = {10.1007/BF00116466},
-	abstract = {There has been much recent interest in Bayesian image analysis, including such topics as removal of blur and noise, detection of object boundaries, classification of textures, and reconstruction of two- or three-dimensional scenes from noisy lower-dimensional views. Perhaps the most straightforward task is that of image restoration, though it is often suggested that this is an area of relatively minor practical importance. The present paper argues the contrary, since many problems in the analysis of spatial data can be interpreted as problems of image restoration. Furthermore, the amounts of data involved allow routine use of computer intensive methods, such as the Gibbs sampler, that are not yet practicable for conventional images. Two examples are given, one in archeology, the other in epidemiology. These are preceded by a partial review of pixel-based Bayesian image analysis.},
 	language = {en},
 	number = {1},
 	urldate = {2025-06-19},
@@ -381,58 +372,52 @@ Publisher: Kluwer Academic Publishers},
 }
 
 
-@article{liu_methods_2003,
-	title = {Methods for {Estimating} and {Interpreting} {Provider}-{Specific} {Standardized} {Mortality} {Ratios}},
-	volume = {4},
-	issn = {1387-3741},
-	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC2709867/},
-	doi = {10.1023/B:HSOR.0000031400.77979.b6},
-	abstract = {Standardized Mortality Ratios (SMRs) are widely used as a measurement of quality of care for profiling and otherwise comparing medical care providers. Invalid estimation or inappropriate interpretation may have serious local and national consequences. Estimating an SMR entails producing provider-specific expected deaths via a statistical model and then computing the “observed/expected” ratio. Appropriate comparison of estimated SMRs requires considering both estimated values and statistical uncertainty. With statistical uncertainty that varies over providers, hypothesis testing to identify poor performers unfairly penalizes large providers; use of direct estimates unfairly penalizes small providers. Since neither approach suffices, we report on a suite of comparisons, each addressing an important aspect of the comparison. Our approach is based on a hierarchical statistical model. Goals include estimating and ranking (percentiling) provider-specific SMRs and calculating the probability that a provider's true SMR percentile falls within a specified percentile range. We present the issues and related statistical models for comparing SMRs and apply our approaches to the 1998 United States Renal Data System (USRDS) dialysis provider data.},
-	number = {3},
-	urldate = {2026-06-17},
-	journal = {Health Serv Outcomes Res Methodol},
-	author = {LIU, JIANNONG and LOUIS, THOMAS A. and PAN, WEI and MA, JENNIE Z. and COLLINS, ALLAN J.},
-	year = {2003},
-	pmid = {19606272},
-	pmcid = {PMC2709867},
-	pages = {135--149},
-	file = {Full Text PDF:C\:\\Users\\miche\\Zotero\\storage\\AVM8DVU3\\LIU et al. - 2003 - Methods for Estimating and Interpreting Provider-Specific Standardized Mortality Ratios.pdf:application/pdf},
-}
-
-
-@misc{lee_locally_2012,
-	title = {Locally adaptive spatial smoothing using conditional autoregressive models},
-	url = {http://arxiv.org/abs/1205.3641},
-	doi = {10.48550/arXiv.1205.3641},
-	abstract = {Conditional autoregressive (CAR) models are commonly used to capture spatial correlation in areal unit data, and are typically specified as a prior distribution for a set of random effects, as part of a hierarchical Bayesian model. The spatial correlation structure induced by these models is determined by geographical adjacency, so that two areas have correlated random effects if they share a common border. However, this correlation structure is too simplistic for real data, which are instead likely to include sub-regions of strong correlation as well as locations at which the response exhibits a step-change. Therefore this paper proposes an extension to CAR priors, which can capture such localised spatial correlation. The proposed approach takes the form of an iterative algorithm, which sequentially updates the spatial correlation structure in the data as well as estimating the remaining model parameters. The efficacy of the approach is assessed by simulation, and its utility is illustrated in a disease mapping context, using data on respiratory disease risk in Greater Glasgow, Scotland.},
-	urldate = {2026-06-17},
-	publisher = {arXiv},
-	author = {Lee, Duncan and Mitchell, Richard},
+@article{casarin_bayesian_2004,
+	title = {Bayesian {Inference} for {Mixtures} of {Stable} {Distributions}},
+	doi = {10.2139/ssrn.739791},
+	abstract = {In many di\#erent fields such as hydrology, telecommunications, physics of condensed matter and finance, the gaussian model results unsatisfactory and reveals di\#culties in fitting data with skewness, heavy tails and multimodality. The use of stable distributions allows for modelling skewness and heavy tails but gives rise to inferential problems related to the estimation of the stable distributions' parameters. Some recent works have proposed characteristic function based estimation method and MCMC simulation based estimation techniques like the MCMC-EM method and the Gibbs sampling method in a full Bayesian approach. The aim of this work is to generalise the stable distribution framework by introducing a model that accounts also for multimodality. In particular we introduce a stable mixture model and a suitable reparametrisation of the mixture, which allow us to make inference on the mixture parameters. We use a full Bayesian approach and MCMC simulation techniques for the estimation of the posterior distribution. Finally we propose some applications of stable mixtures to financial data.},
+	journal = {SSRN Electronic Journal},
+	author = {Casarin, Roberto},
 	month = may,
-	year = {2012},
-	note = {arXiv:1205.3641 [stat.AP]},
-	keywords = {Statistics - Applications},
-	file = {Preprint PDF:C\:\\Users\\miche\\Zotero\\storage\\B3ERAS4D\\Lee et Mitchell - 2012 - Locally adaptive spatial smoothing using conditional autoregressive models.pdf:application/pdf;Snapshot:C\:\\Users\\miche\\Zotero\\storage\\QHUBF8JH\\1205.html:text/html},
+	year = {2004},
 }
 
 
-@incollection{schmidt_conditional_2018,
-	title = {Conditional {Autoregressive} ({CAR}) {Model}},
-	copyright = {Copyright © 2018 John Wiley \& Sons, Ltd. All rights reserved.},
-	isbn = {978-1-118-44511-2},
-	url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/9781118445112.stat08048},
-	abstract = {Conditional autoregressive (CAR) models are useful to obtain a multivariate joint distributions of a random vector based on univariate conditional specifications. These conditional specifications are based on Markovian properties such that the conditional distribution of a component of the random vector depends only on a set of neighbors. Conditional autoregressive models are particular cases of Markov random fields. CAR models have been applied in different areas of science; some examples are image analysis, epidemiology, and agriculture. Typically, Gaussian CAR specifications are used as latent structures in hierarchical models for areal level data. In this case, the region of interest is divided into a set of disjoint areas and a CAR random effect is used to account for possible correlation among observations made across the different areas.},
-	language = {en},
-	urldate = {2026-06-17},
-	booktitle = {Wiley {StatsRef}: {Statistics} {Reference} {Online}},
-	publisher = {John Wiley \& Sons, Ltd},
-	author = {Schmidt, Alexandra M. and Nobre, Widemberg S.},
-	year = {2018},
-	doi = {10.1002/9781118445112.stat08048},
-	note = {\_eprint: https://onlinelibrary.wiley.com/doi/pdf/10.1002/9781118445112.stat08048},
-	keywords = {areal data level, Bayesian inference, disease mapping, Gaussian Markov random fields, image analysis, lattice data, spatial statistics},
-	pages = {1--11},
-	file = {Snapshot:C\:\\Users\\miche\\Zotero\\storage\\47ZTW95C\\9781118445112.html:text/html},
+
+@article{buckle_bayesian_1995,
+	title = {Bayesian {Inference} for {Stable} {Distributions}},
+	volume = {90},
+	issn = {0162-1459},
+	url = {https://www.jstor.org/stable/2291072},
+	doi = {10.2307/2291072},
+	abstract = {Very little work on stable distribution parameter estimation and inference appears in the literature due to the nonexistence of the probability density function. This has led in particular to a dearth of Bayesian work in this area. But Bayesian computation via Markov chain Monte Carlo allows us to sample from the distribution of the parameters of the stable distributions, by exploiting a particular mathematical representation involving the stable density.},
+	number = {430},
+	urldate = {2026-06-01},
+	journal = {Journal of the American Statistical Association},
+	author = {Buckle, D. J.},
+	year = {1995},
+	note = {Publisher: [American Statistical Association, Taylor \& Francis, Ltd.]},
+	pages = {605--613},
+}
+
+
+
+@article{piironen_sparsity_2017,
+	title = {Sparsity information and regularization in the horseshoe and other shrinkage priors},
+	volume = {11},
+	issn = {1935-7524},
+	url = {http://arxiv.org/abs/1707.01694},
+	doi = {10.1214/17-EJS1337SI},
+	abstract = {The horseshoe prior has proven to be a noteworthy alternative for sparse Bayesian estimation, but has previously suffered from two problems. First, there has been no systematic way of specifying a prior for the global shrinkage hyperparameter based on the prior information about the degree of sparsity in the parameter vector. Second, the horseshoe prior has the undesired property that there is no possibility of specifying separately information about sparsity and the amount of regularization for the largest coefficients, which can be problematic with weakly identified parameters, such as the logistic regression coefficients in the case of data separation. This paper proposes solutions to both of these problems. We introduce a concept of effective number of nonzero parameters, show an intuitive way of formulating the prior for the global hyperparameter based on the sparsity assumptions, and argue that the previous default choices are dubious based on their tendency to favor solutions with more unshrunk parameters than we typically expect a priori. Moreover, we introduce a generalization to the horseshoe prior, called the regularized horseshoe, that allows us to specify a minimum level of regularization to the largest values. We show that the new prior can be considered as the continuous counterpart of the spike-and-slab prior with a finite slab width, whereas the original horseshoe resembles the spike-and-slab with an infinitely wide slab. Numerical experiments on synthetic and real world data illustrate the benefit of both of these theoretical advances.},
+	number = {2},
+	urldate = {2026-07-01},
+	journal = {Electronic Journal of Statistics},
+	author = {Piironen, Juho and Vehtari, Aki},
+	month = jan,
+	year = {2017},
+	note = {arXiv:1707.01694 [stat.ME]},
+	keywords = {Statistics - Methodology},
+	file = {Preprint PDF:C\:\\Users\\miche\\Zotero\\storage\\BJL277QS\\Piironen et Vehtari - 2017 - Sparsity information and regularization in the horseshoe and other shrinkage priors.pdf:application/pdf;Snapshot:C\:\\Users\\miche\\Zotero\\storage\\I8SG8ZQ8\\1707.html:text/html},
 }
 
 
@@ -446,7 +431,7 @@ Publisher: Kluwer Academic Publishers},
 	language = {EN},
 	number = {2},
 	urldate = {2026-06-17},
-	journal = {Stat Methods Med Res},
+	journal = {Statistical Methods in Medical Research},
 	author = {Michal, Victoire and Schmidt, Alexandra M and Freitas, Laís Picinini and Cruz, Oswaldo Gonçalves},
 	month = feb,
 	year = {2025},
@@ -456,87 +441,324 @@ Publisher: Kluwer Academic Publishers},
 }
 
 
-@article{ward_bayesian_2023,
-	title = {Bayesian spatial modelling of localised {SARS}-{CoV}-2 transmission through mobility networks across {England}},
-	volume = {19},
-	issn = {1553-7358},
-	url = {https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011580},
-	doi = {10.1371/journal.pcbi.1011580},
-	abstract = {In the early phases of growth, resurgent epidemic waves of SARS-CoV-2 incidence have been characterised by localised outbreaks. Therefore, understanding the geographic dispersion of emerging variants at the start of an outbreak is key for situational public health awareness. Using telecoms data, we derived mobility networks describing the movement patterns between local authorities in England, which we have used to inform the spatial structure of a Bayesian BYM2 model. Surge testing interventions can result in spatio-temporal sampling bias, and we account for this by extending the BYM2 model to include a random effect for each timepoint in a given area. Simulated-scenario modelling and real-world analyses of each variant that became dominant in England were conducted using our BYM2 model at local authority level in England. Simulated datasets were created using a stochastic metapopulation model, with the transmission rates between different areas parameterised using telecoms mobility data. Different scenarios were constructed to reproduce real-world spatial dispersion patterns that could prove challenging to inference, and we used these scenarios to understand the performance characteristics of the BYM2 model. The model performed better than unadjusted test positivity in all the simulation-scenarios, and in particular when sample sizes were small, or data was missing for geographical areas. Through the analyses of emerging variant transmission across England, we found a reduction in the early growth phase geographic clustering of later dominant variants as England became more interconnected from early 2022 and public health interventions were reduced. We have also shown the recent increased geographic spread and dominance of variants with similar mutations in the receptor binding domain, which may be indicative of convergent evolution of SARS-CoV-2 variants.},
-	language = {en},
-	number = {11},
-	urldate = {2026-06-17},
-	journal = {PLOS Computational Biology},
-	author = {Ward, Thomas and Morris, Mitzi and Gelman, Andrew and Carpenter, Bob and Ferguson, William and Overton, Christopher and Fyles, Martyn},
-	month = nov,
-	year = {2023},
-	note = {Publisher: Public Library of Science},
-	keywords = {England, Geography, Pandemics, Public and occupational health, Reverse transcriptase-polymerase chain reaction, SARS CoV 2, Spatial epidemiology, Virus testing},
-	pages = {e1011580},
-	file = {Full Text PDF:C\:\\Users\\miche\\Zotero\\storage\\CHFHCCLT\\Ward et al. - 2023 - Bayesian spatial modelling of localised SARS-CoV-2 transmission through mobility networks across Eng.pdf:application/pdf},
+@book{banerjee_hierarchical_2025,
+	address = {New York},
+	edition = {3},
+	title = {Hierarchical {Modeling} and {Analysis} for {Spatial} {Data}},
+	isbn = {978-1-003-40172-8},
+	abstract = {Hierarchical Modeling and Analysis for Spatial Data, Third Edition is the latest edition of this popular and authoritative text on Bayesian modeling and inference for spatial and spatial-temporal data. The text presents a comprehensive and up-to-date treatment of hierarchical and multilevel modeling for spatial and spatio-temporal data within a Bayesian framework. Over the past decade since the second edition, spatial statistics has evolved significantly driven by an explosion in data availability and advances in Bayesian computation. This edition reflects those changes, introducing new methods, expanded applications, and enhanced computational resources to support researchers and practitioners across disciplines, including environmental science, ecology, and public health.
+Key features of the third edition:
+
+A dedicated chapter on state-of-the-art Bayesian modeling of large spatial and spatio-temporal datasets
+Two new chapters on spatial point pattern analysis, covering both foundational and Bayesian perspectives
+A new chapter on spatial data fusion, integrating diverse spatial data sources from different probabilistic mechanisms
+An accessible introduction to GPS mapping, geodesic distances, and mathematical cartography
+An expanded special topics chapter, including spatial challenges with finite population modeling and spatial directional data
+A thoroughly revised chapter on Bayesian inference, featuring an updated review of modern computational techniques
+A dedicated GitHub repository providing R programs and solutions to selected exercises, ensuring continued access to evolving software developments
+
+With refreshed content throughout, this edition serves as an essential reference for statisticians, data scientists, and researchers working with spatial data. Graduate students and professionals seeking a deep understanding of Bayesian spatial modeling will find this volume an invaluable resource for both theory and practice.},
+	publisher = {Chapman and Hall/CRC},
+	author = {Banerjee, Sudipto and Gelfand, Alan E. and Carlin, Bradley P.},
+	month = sep,
+	year = {2025},
+	doi = {10.1201/9781003401728},
 }
 
 
-@article{chen_bayesian_2022,
-	title = {A {Bayesian} {Hierarchical} {Spatial} {Model} to {Correct} for {Misreporting} in {Count} {Data}: {Application} to {State}-{Level} {COVID}-19 {Data} in the {United} {States}},
-	volume = {19},
-	issn = {1661-7827},
-	shorttitle = {A {Bayesian} {Hierarchical} {Spatial} {Model} to {Correct} for {Misreporting} in {Count} {Data}},
-	url = {https://pmc.ncbi.nlm.nih.gov/articles/PMC8950980/},
-	doi = {10.3390/ijerph19063327},
-	abstract = {The COVID-19 pandemic that began at the end of 2019 has caused hundreds of millions of infections and millions of deaths worldwide. COVID-19 posed a threat to human health and profoundly impacted the global economy and people’s lifestyles. The United States is one of the countries severely affected by the disease. Evidence shows that the spread of COVID-19 was significantly underestimated in the early stages, which prevented governments from adopting effective interventions promptly to curb the spread of the disease. This paper adopts a Bayesian hierarchical model to study the under-reporting of COVID-19 at the state level in the United States as of the end of April 2020. The model examines the effects of different covariates on the under-reporting and accurate incidence rates and considers spatial dependency. In addition to under-reporting (false negatives), we also explore the impact of over-reporting (false positives). Adjusting for misclassification requires adding additional parameters that are not directly identified by the observed data. Informative priors are required. We discuss prior elicitation and include R functions that convert expert information into the appropriate prior distribution.},
-	number = {6},
-	urldate = {2026-06-17},
-	journal = {Int J Environ Res Public Health},
-	author = {Chen, Jinjie and Song, Joon Jin and Stamey, James D.},
-	month = mar,
-	year = {2022},
-	pmid = {35329019},
-	pmcid = {PMC8950980},
-	pages = {3327},
-	file = {Full Text PDF:C\:\\Users\\miche\\Zotero\\storage\\A3JAM4DV\\Chen et al. - 2022 - A Bayesian Hierarchical Spatial Model to Correct for Misreporting in Count Data Application to Stat.pdf:application/pdf},
-}
-
-
-@article{bakka_spatial_2018,
-	title = {Spatial modeling with {R}-{INLA}: {A} review},
-	volume = {10},
-	copyright = {© 2018 Wiley Periodicals, Inc.},
-	issn = {1939-0068},
-	shorttitle = {Spatial modeling with {R}-{INLA}},
-	url = {https://onlinelibrary.wiley.com/doi/abs/10.1002/wics.1443},
-	doi = {10.1002/wics.1443},
-	abstract = {Coming up with Bayesian models for spatial data is easy, but performing inference with them can be challenging. Writing fast inference code for a complex spatial model with realistically-sized datasets from scratch is time-consuming, and if changes are made to the model, there is little guarantee that the code performs well. The key advantages of R-INLA are the ease with which complex models can be created and modified, without the need to write complex code, and the speed at which inference can be done even for spatial problems with hundreds of thousands of observations. R-INLA handles latent Gaussian models, where fixed effects, structured and unstructured Gaussian random effects are combined linearly in a linear predictor, and the elements of the linear predictor are observed through one or more likelihoods. The structured random effects can be both standard areal model such as the Besag and the BYM models, and geostatistical models from a subset of the Matérn Gaussian random fields. In this review, we discuss the large success of spatial modeling with R-INLA and the types of spatial models that can be fitted, we give an overview of recent developments for areal models, and we give an overview of the stochastic partial differential equation (SPDE) approach and some of the ways it can be extended beyond the assumptions of isotropy and separability. In particular, we describe how slight changes to the SPDE approach leads to straight-forward approaches for nonstationary spatial models and nonseparable space–time models. This article is categorized under: Statistical and Graphical Methods of Data Analysis {\textgreater} Bayesian Methods and Theory Statistical Models {\textgreater} Bayesian Models Data: Types and Structure {\textgreater} Massive Data},
+@article{congdon_representing_2017,
+	title = {Representing spatial dependence and spatial discontinuity in ecological epidemiology: a scale mixture approach},
+	volume = {31},
+	issn = {1436-3259},
+	shorttitle = {Representing spatial dependence and spatial discontinuity in ecological epidemiology},
+	url = {https://doi.org/10.1007/s00477-016-1292-9},
+	doi = {10.1007/s00477-016-1292-9},
+	abstract = {Variation in disease risk underlying observed disease counts is increasingly a focus for Bayesian spatial modelling, including applications in spatial data mining. Bayesian analysis of spatial data, whether for disease or other types of event, often employs a conditionally autoregressive prior, which can express spatial dependence commonly present in underlying risks or rates. Such conditionally autoregressive priors typically assume a normal density and uniform local smoothing for underlying risks. However, normality assumptions may be affected or distorted by heteroscedasticity or spatial outliers. It is also desirable that spatial disease models represent variation that is not attributable to spatial dependence. A spatial prior representing spatial heteroscedasticity within a model accommodating both spatial and non-spatial variation is therefore proposed. Illustrative applications are to human TB incidence. A simulation example is based on mainland US states, while a real data application considers TB incidence in 326 English local authorities.},
 	language = {en},
-	number = {6},
-	urldate = {2026-06-17},
-	journal = {WIREs Computational Statistics},
-	author = {Bakka, Haakon and Rue, Håvard and Fuglstad, Geir-Arne and Riebler, Andrea and Bolin, David and Illian, Janine and Krainski, Elias and Simpson, Daniel and Lindgren, Finn},
-	year = {2018},
-	note = {\_eprint: https://wires.onlinelibrary.wiley.com/doi/pdf/10.1002/wics.1443},
-	keywords = {approximate Bayesian inference, Gaussian Markov random fields, Laplace approximations, sparse matrices, spatial statistics, stochastic partial differential equations},
-	pages = {e1443},
-	file = {Preprint PDF:C\:\\Users\\miche\\Zotero\\storage\\4P5LZYKP\\Bakka et al. - 2018 - Spatial modeling with R-INLA A review.pdf:application/pdf;Snapshot:C\:\\Users\\miche\\Zotero\\storage\\GE5HMA57\\wics.html:text/html},
-}
-
-
-@article{bivand_spatial_2015,
-	title = {Spatial {Data} {Analysis} with {R}-{INLA} with {Some} {Extensions}},
-	volume = {63},
-	copyright = {Copyright (c) 2013 Roger Bivand, Virgilio Gómez-Rubio, Håvard Rue},
-	issn = {1548-7660},
-	url = {https://doi.org/10.18637/jss.v063.i20},
-	doi = {10.18637/jss.v063.i20},
-	abstract = {The integrated nested Laplace approximation (INLA) provides an interesting way of approximating the posterior marginals of a wide range of Bayesian hierarchical models. This approximation is based on conducting a Laplace approximation of certain functions and numerical integration is extensively used to integrate some of the models parameters out.
-The R-INLA package offers an interface to INLA, providing a suitable framework for data analysis. Although the INLA methodology can deal with a large number of models, only the most relevant have been implemented within R-INLA. However, many other important models are not available for R-INLA yet.
-In this paper we show how to fit a number of spatial models with R-INLA, including its interaction with other R packages for data analysis. Secondly, we describe a novel method to extend the number of latent models available for the model parameters. Our approach is based on conditioning on one or several model parameters and fit these conditioned models with R-INLA. Then these models are combined using Bayesian model averaging to provide the final approximations to the posterior marginals of the model.
-Finally, we show some examples of the application of this technique in spatial statistics. It is worth noting that our approach can be extended to a number of other fields, and not only spatial statistics.},
-	language = {en},
-	urldate = {2026-06-17},
-	journal = {Journal of Statistical Software},
-	author = {Bivand, Roger and Gómez-Rubio, Virgilio and Rue, Håvard},
+	number = {2},
+	urldate = {2026-07-08},
+	journal = {Stochastic Environmental Research and Risk Assessment},
+	author = {Congdon, Peter},
 	month = feb,
-	year = {2015},
-	pages = {1--31},
+	year = {2017},
+	keywords = {Bayesian, Conditional autoregressive, Heteroscedasticity, Scale mixture, Spatial, Tuberculosis},
+	pages = {291--304},
+	file = {Full Text PDF:C\:\\Users\\miche\\Zotero\\storage\\WVJ7USHG\\Congdon - 2017 - Representing spatial dependence and spatial discontinuity in ecological epidemiology a scale mixtur.pdf:application/pdf},
 }
 
+
+@article{carpenter_stan_2017,
+	title = {Stan: {A} {Probabilistic} {Programming} {Language}},
+	volume = {76},
+	issn = {1548-7660},
+	shorttitle = {Stan},
+	doi = {10.18637/jss.v076.i01},
+	abstract = {Stan is a probabilistic programming language for specifying statistical models. A Stan program imperatively defines a log probability function over parameters conditioned on specified data and constants. As of version 2.14.0, Stan provides full Bayesian inference for continuous-variable models through Markov chain Monte Carlo methods such as the No-U-Turn sampler, an adaptive form of Hamiltonian Monte Carlo sampling. Penalized maximum likelihood estimates are calculated using optimization methods such as the limited memory Broyden-Fletcher-Goldfarb-Shanno algorithm. Stan is also a platform for computing log densities and their gradients and Hessians, which can be used in alternative algorithms such as variational Bayes, expectation propagation, and marginal inference using approximate integration. To this end, Stan is set up so that the densities, gradients, and Hessians, along with intermediate quantities of the algorithm such as acceptance probabilities, are easily accessible. Stan can be called from the command line using the cmdstan package, through R using the rstan package, and through Python using the pystan package. All three interfaces support sampling and optimization-based inference with diagnostics and posterior analysis. rstan and pystan also provide access to log probabilities, gradients, Hessians, parameter transforms, and specialized plotting.},
+	language = {eng},
+	journal = {Journal of Statistical Software},
+	author = {Carpenter, Bob and Gelman, Andrew and Hoffman, Matthew D. and Lee, Daniel and Goodrich, Ben and Betancourt, Michael and Brubaker, Marcus A. and Guo, Jiqiang and Li, Peter and Riddell, Allen},
+	year = {2017},
+	pmcid = {PMC9788645},
+	pmid = {36568334},
+	keywords = {algorithmic differentiation, Bayesian inference, probabilistic program, Stan},
+	pages = {1},
+	file = {Texte intégral:C\:\\Users\\miche\\Zotero\\storage\\4SYCGBXA\\Carpenter et al. - 2017 - Stan A Probabilistic Programming Language.pdf:application/pdf},
+}
+
+
+@article{elliott2004spatial,
+  title={Spatial epidemiology: current approaches and future challenges},
+  author={Elliott, Paul and Wartenberg, Daniel},
+  journal={Environmental health perspectives},
+  volume={112},
+  number={9},
+  pages={998},
+  year={2004}
+}
+
+@article{ostfeld2005spatial,
+  title={Spatial epidemiology: an emerging (or re-emerging) discipline},
+  author={Ostfeld, Richard S and Glass, Gregory E and Keesing, Felicia},
+  journal={Trends in ecology \& evolution},
+  volume={20},
+  number={6},
+  pages={328--336},
+  year={2005},
+  publisher={Elsevier}
+}
+
+@article{beale2008methodologic,
+  title={Methodologic issues and approaches to spatial epidemiology},
+  author={Beale, Linda and Abellan, Juan Jose and Hodgson, Susan and Jarup, Lars},
+  journal={Environmental health perspectives},
+  volume={116},
+  number={8},
+  pages={1105},
+  year={2008}
+}
+
+@article{kelsall2002modeling,
+  title={Modeling spatial variation in disease risk: a geostatistical approach},
+  author={Kelsall, Julia and Wakefield, Jonathan},
+  journal={Journal of the American Statistical Association},
+  volume={97},
+  number={459},
+  pages={692--701},
+  year={2002},
+  publisher={Taylor \& Francis}
+}
+
+@article{douchet2024climate,
+  title={Climate-driven models of leptospirosis dynamics in tropical islands from three oceanic basins},
+  author={Douchet, L{\'e}a and Menkes, Christophe and Herbreteau, Vincent and Larrieu, Jos{\'e}phine and Bador, Margot and Goarant, Cyrille and Mangeas, Morgan},
+  journal={PLoS neglected tropical diseases},
+  volume={18},
+  number={4},
+  pages={e0011717},
+  year={2024},
+  publisher={Public Library of Science San Francisco, CA USA}
+}
+
+@techreport{world2025cyclone,
+  title={Cyclone Chido response in Mayotte: situation report No. 1, 4 February 2025},
+  author={World Health Organization and others},
+  year={2025},
+  institution={World Health Organization. Regional Office for Europe}
+}
+
+@article{aylin1999national,
+  title={A national facility for small area disease mapping and rapid initial assessment of apparent disease clusters around a point source: the UK Small Area Health Statistics Unit},
+  author={Aylin, Paul and Maheswaran, Ravi and Wakefield, Jon and Cockings, Samantha and Jarup, Lars and Arnold, Richard and Wheeler, Gideon and Elliott, Paul},
+  journal={Journal of Public Health},
+  volume={21},
+  number={3},
+  pages={289--298},
+  year={1999},
+  publisher={Oxford University Press}
+}
+
+@article{macnab2002spatio,
+  title={Spatio-temporal modelling of rates for the construction of disease maps},
+  author={MacNab, Ying C and Dean, CB},
+  journal={Statistics in medicine},
+  volume={21},
+  number={3},
+  pages={347--358},
+  year={2002},
+  publisher={Wiley Online Library}
+}
+
+@article{pascutto2000statistical,
+  title={Statistical issues in the analysis of disease mapping data},
+  author={Pascutto, C and Wakefield, JC and Best, NG and Richardson, S and Bernardinelli, Luisa and Staines, A and Elliott, P},
+  journal={Statistics in medicine},
+  volume={19},
+  number={17-18},
+  pages={2493--2519},
+  year={2000},
+  publisher={Wiley Online Library}
+}
+
+@article{ocana2010common,
+  title={Common errors in disease mapping},
+  author={Oca{\~n}a-Riola, Ricardo and others},
+  journal={Geospatial health},
+  volume={4},
+  number={2},
+  pages={139--154},
+  year={2010}
+}
+
+@article{quick2019rate,
+  title={The rate stabilizing tool: generating stable local-level measures of chronic disease},
+  author={Quick, Harrison and Tootoo, Joshua and Li, Ruiyang and Vaughan, Adam S and Schieb, Linda and Casper, Michele and Miranda, Marie Lynn},
+  journal={Preventing chronic disease},
+  volume={16},
+  pages={E38},
+  year={2019}
+}
+
+@article{fugera2026water,
+  title={Water Administration in Mayotte: Islandness in a French Overseas Department},
+  author={Fugera, Gaia Olivero},
+  journal={Island Studies Journal},
+  year={2026},
+  publisher={Beewolf Press Limited}
+}
+
+@techreport{charlier2022utility,
+  title={Utility Services Poverty: Addressing the Problem of Household Deprivation in Mayotte},
+  author={CHARLIER, DOROTHEE and LEGENDRE, BERANGERE and Ricci, Olivia},
+  year={2022},
+  institution={TEPP}
+}
+
+@book{lawson2018bayesian,
+  title={Bayesian disease mapping: hierarchical modeling in spatial epidemiology},
+  author={Lawson, Andrew B},
+  year={2018},
+  publisher={Chapman and Hall/CRC}
+}
+
+@book{banerjee2025hierarchical,
+  title={Hierarchical modeling and analysis for spatial data},
+  author={Banerjee, Sudipto and Gelfand, Alan E and Carlin, Bradley P},
+  year={2025},
+  publisher={Chapman and Hall/CRC}
+}
+
+@article{de2012bayesian,
+  title={Bayesian analysis of conditional autoregressive models},
+  author={De Oliveira, Victor},
+  journal={Annals of the Institute of Statistical Mathematics},
+  volume={64},
+  number={1},
+  pages={107--133},
+  year={2012},
+  publisher={Springer}
+}
+
+@inproceedings{bilancia2009model,
+  title={A model-based scan statistics for detecting geographical clustering of disease},
+  author={Bilancia, Massimo and Montrone, Silvestro and Perchinunno, Paola},
+  booktitle={International Conference on Computational Science and Its Applications},
+  pages={353--368},
+  year={2009},
+  organization={Springer}
+}
+
+@article{andrieu2003introduction,
+  title={An introduction to MCMC for machine learning},
+  author={Andrieu, Christophe and De Freitas, Nando and Doucet, Arnaud and Jordan, Michael I},
+  journal={Machine learning},
+  volume={50},
+  number={1},
+  pages={5--43},
+  year={2003},
+  publisher={Springer}
+}
+
+@article{martino2019integrated,
+  title={Integrated nested Laplace approximations (INLA)},
+  author={Martino, Sara and Riebler, Andrea},
+  journal={arXiv preprint arXiv:1907.01248},
+  year={2019}
+}
+
+@article{zhang2017hierarchical,
+  title={Hierarchical cluster analysis in clinical research with heterogeneous study population: highlighting its visualization with R},
+  author={Zhang, Zhongheng and Murtagh, Fionn and Van Van Poucke, Sven and Lin, Su and Lan, Peng},
+  journal={Annals of translational medicine},
+  volume={5},
+  number={4},
+  pages={75--75},
+  year={2017},
+  publisher={AME Publishing Company}
+}
+
+@article{de2010typhoide,
+  title={La typho{\"\i}de {\`a} Mayotte en 2007-2008},
+  author={de Carsalade, Georges-Yves and Decrock, Catherine and Beno{\^\i}t-Cattin, Thierry and Collet, Louis and de Brettes, Anne and Abdou, Mohamed Ahmed},
+  journal={Bulletin {\'e}pid{\'e}miologique hebdomadaire},
+  number={27-28},
+  pages={301--304},
+  year={2010}
+}
+
+@article{sissoko2008seroprevalence,
+  title={Seroprevalence and risk factors of chikungunya virus infection in Mayotte, Indian Ocean, 2005-2006: a population-based survey},
+  author={Sissoko, Daouda and Moendandze, Amrat and Malvy, Denis and Giry, Claude and Ezzedine, Khaled and Solet, Jean Louis and Pierre, Vincent},
+  journal={PloS one},
+  volume={3},
+  number={8},
+  pages={e3066},
+  year={2008},
+  publisher={Public Library of Science San Francisco, USA}
+}
+
+@article{ortu2023long,
+  title={Long lasting anti-IgG chikungunya seropositivity in the Mayotte population will not be enough to prevent future outbreaks: A seroprevalence study, 2019},
+  author={Ortu, Giuseppina and Grard, Gilda and Parenton, Fanny and Ruello, Marc and Paty, Marie-Claire and Durand, Guillaume Andr{\'e} and Hassani, Youssouf and De Valk, Henriette and No{\"e}l, Harold and Unono Wa Maore group},
+  journal={PLoS One},
+  volume={18},
+  number={5},
+  pages={e0285879},
+  year={2023},
+  publisher={Public Library of Science San Francisco, CA USA}
+}
+
+@article{pocquet2014insecticide,
+  title={Insecticide resistance in disease vectors from Mayotte: an opportunity for integrated vector management},
+  author={Pocquet, Nicolas and Darriet, Fr{\'e}d{\'e}ric and Zumbo, Betty and Milesi, Pascal and Thiria, Julien and Bernard, Vincent and Toty, C{\'e}line and Labb{\'e}, Pierrick and Chandre, Fabrice},
+  journal={Parasites \& Vectors},
+  volume={7},
+  number={1},
+  pages={299},
+  year={2014},
+  publisher={Springer}
+}
+
+@article{rieblerIntuitiveBayesianSpatial2016,
+  title = {An Intuitive {{Bayesian}} Spatial Model for Disease Mapping That Accounts for Scaling},
+  author = {Riebler, Andrea and S{\o}rbye, Sigrunn H. and Simpson, Daniel and Rue, H{\aa}vard},
+  year = 2016,
+  month = aug,
+  journal = {Statistical Methods in Medical Research},
+  volume = {25},
+  number = {4},
+  pages = {1145--1165},
+  issn = {1477-0334},
+  doi = {10.1177/0962280216660421},
+  abstract = {In recent years, disease mapping studies have become a routine application within geographical epidemiology and are typically analysed within a Bayesian hierarchical model formulation. A variety of model formulations for the latent level have been proposed but all come with inherent issues. In the classical BYM (Besag, York and Molli\'e) model, the spatially structured component cannot be seen independently from the unstructured component. This makes prior definitions for the hyperparameters of the two random effects challenging. There are alternative model formulations that address this confounding; however, the issue on how to choose interpretable hyperpriors is still unsolved. Here, we discuss a recently proposed parameterisation of the BYM model that leads to improved parameter control as the hyperparameters can be seen independently from each other. Furthermore, the need for a scaled spatial component is addressed, which facilitates assignment of interpretable hyperpriors and make these transferable between spatial applications with different graph structures. The hyperparameters themselves are used to define flexible extensions of simple base models. Consequently, penalised complexity priors for these parameters can be derived based on the information-theoretic distance from the flexible model to the base model, giving priors with clear interpretation. We provide implementation details for the new model formulation which preserve sparsity properties, and we investigate systematically the model performance and compare it to existing parameterisations. Through a simulation study, we show that the new model performs well, both showing good learning abilities and good shrinkage behaviour. In terms of model choice criteria, the proposed model performs at least equally well as existing parameterisations, but only the new formulation offers parameters that are interpretable and hyperpriors that have a clear meaning.},
+  langid = {english},
+  pmid = {27566770},
+  keywords = {Bayes Theorem,Bayesian hierarchical model,Disease mapping,Epidemiological Monitoring,integrated nested Laplace approximations,Leroux model,Markov Chains,Normal Distribution,penalised complexity prior,scaling}
+}
+
+@report{ars_desus_insee,
+ title = {Field {{Surveillance Data}} and {{Recensement de la population de Mayotte 2017}} ({{Unpublished Data}})},
+ author = {{Mayotte Regional Health Agency (ARS), Department of Health Security and Health Emergencies (DéSUS)} and {Insee}},
+ institution = {Mayotte Regional Health Agency (ARS) and Insee},
+ year = {2019},
+ annotation = {Unpublished field surveillance data integrated with Insee 2017 population census main exploitation.}
+}
