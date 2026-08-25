@@ -15,12 +15,12 @@ The analysis integrates data from four key sectors:
 |--------|------|-------------|
 | Socio-demographic | `secteur-socio-demo.csv` | Population characteristics, socioeconomic indicators |
 | Health | `secteur-sante.csv` | Disease case counts (contact, waterborne, arboviruses) |
-| Water | `secteur-hydrique.csv` | Water infrastructure and access indicators |
-| Arbovirus | `secteur-moustique.csv` | Vector-related environmental factors |
+| Water-borne| `secteur-hydrique.csv` | Water infrastructure and access indicators |
+| vector-borne | `secteur-moustique.csv` | Vector-related environmental factors |
 
 ###  Data Availability
 
-**The datasets are NOT included in this repository** due to confidentiality and privacy restrictions. The data were obtained from the Mayotte Regional Health Agency (ARS Mayotte) and contain sensitive health information.
+**The datasets are NOT included in this repository** due to confidentiality and privacy restrictions. 
 
 **To request access to the data:**
 - Contact the Mayotte Regional Health Agency (ARS Mayotte) for official data access
