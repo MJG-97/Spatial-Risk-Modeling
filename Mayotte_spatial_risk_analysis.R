@@ -1,9 +1,12 @@
+
+# Written by Micheletson Julien and Manting Wang
 # ======= LOADING REQUIRED PACKAGES ======= #
+rm(list = ls())
 library(SpatialEpi)
 library(readxl)
 library(dplyr)
 library(sf)
-library(Factoshiny)
+#library(Factoshiny)
 library(FactoMineR)
 library(factoextra)
 library(cluster)
@@ -22,10 +25,321 @@ library(leafpop)
 library(spdep)
 library(INLA)
 library(tmap)
-library(tmap)
 library(cols4all)
 
 tmap_mode("plot")
+
+# A single INLA computation thread is sufficient for 17 municipalities and
+# avoids automatic CPU-detection problems on some macOS installations.
+inla.setOption(num.threads = "1:1")
+
+# =============================================================================
+# PUBLICATION-STYLE RISK-MAP FUNCTION
+# =============================================================================
+
+# The three panels are ordered from the model estimate to its interpretation:
+# (a) posterior mean RR and (b) P(RR > 1) share the upper row, while
+# (c) posterior classification spans the full lower row. The same breaks and
+# colours are used for every disease group so the maps can be compared
+# directly. Municipality names are printed only on the final, larger panel.
+
+make_risk_figure <- function(
+  map_data,
+  filename,
+  width_mm = 132,
+  height_mm = 165
+) {
+  required_columns <- c("RR", "exc", "nom.commune")
+  missing_columns <- setdiff(required_columns, names(map_data))
+
+  if (length(missing_columns) > 0) {
+    stop(
+      "The following columns are required before plotting: ",
+      paste(missing_columns, collapse = ", ")
+    )
+  }
+
+  rr_labels <- c(
+    "0.0-0.5", "0.5-1.0", "1.0-1.5",
+    "1.5-2.0", "2.0-2.5", "2.5+"
+  )
+  exc_labels <- c(
+    "0.0-0.2", "0.2-0.4", "0.4-0.6",
+    "0.6-0.8", "0.8-1.0"
+  )
+
+  map_data <- map_data %>%
+    mutate(
+      risk_class = case_when(
+        is.na(exc) ~ "Missing",
+        exc > 0.80 ~ "High",
+        exc < 0.20 ~ "Low",
+        TRUE       ~ "Inconclusive"
+      ),
+      rr_group = as.character(cut(
+        RR,
+        breaks = c(-Inf, 0.5, 1, 1.5, 2, 2.5, Inf),
+        labels = rr_labels,
+        right = FALSE
+      )),
+      exc_group = as.character(cut(
+        exc,
+        breaks = c(-Inf, 0.2, 0.4, 0.6, 0.8, Inf),
+        labels = exc_labels,
+        right = FALSE
+      )),
+      rr_group = if_else(is.na(rr_group), "Missing", rr_group),
+      exc_group = if_else(is.na(exc_group), "Missing", exc_group),
+      rr_group = factor(rr_group, levels = c(rr_labels, "Missing")),
+      exc_group = factor(exc_group, levels = c(exc_labels, "Missing")),
+      risk_class = factor(
+        risk_class,
+        levels = c("Low", "Inconclusive", "High", "Missing")
+      ),
+      panel_rr = "(a) Posterior mean RR",
+      panel_exc = "(b) Exceedance probability",
+      panel_class = "(c) Risk classification"
+    )
+
+  rr_colours <- c(
+    "0.0-0.5" = "#2166AC",
+    "0.5-1.0" = "#67A9CF",
+    "1.0-1.5" = "#D1E5F0",
+    "1.5-2.0" = "#FDDBC7",
+    "2.0-2.5" = "#EF8A62",
+    "2.5+" = "#B2182B",
+    "Missing" = "#BDBDBD"
+  )
+  exc_colours <- c(
+    "0.0-0.2" = "#FFFFB2",
+    "0.2-0.4" = "#FECC5C",
+    "0.4-0.6" = "#FD8D3C",
+    "0.6-0.8" = "#F03B20",
+    "0.8-1.0" = "#BD0026",
+    "Missing" = "#BDBDBD"
+  )
+  risk_colours <- c(
+    "Low" = "#4575B4",
+    "Inconclusive" = "#D9D9D9",
+    "High" = "#D73027",
+    "Missing" = "#BDBDBD"
+  )
+
+  common_theme <- ggplot2::theme_void(base_family = "Helvetica") +
+    ggplot2::theme(
+      strip.background = ggplot2::element_rect(
+        fill = "grey85",
+        colour = "grey35",
+        linewidth = 0.4
+      ),
+      strip.text = ggplot2::element_text(
+        size = 8,
+        margin = ggplot2::margin(t = 1.5, b = 1.5)
+      ),
+      plot.margin = ggplot2::margin(2, 5, 2, 5),
+      legend.title = ggplot2::element_text(size = 7.5),
+      legend.text = ggplot2::element_text(size = 6.5),
+      legend.key.height = grid::unit(3.6, "mm"),
+      legend.key.width = grid::unit(5.5, "mm"),
+      legend.spacing.x = grid::unit(1.0, "mm"),
+      legend.margin = ggplot2::margin(1, 2, 1, 2),
+      legend.box.background = ggplot2::element_rect(
+        colour = "grey45",
+        fill = "white",
+        linewidth = 0.35
+      )
+    )
+
+  rr_map <- ggplot2::ggplot(map_data) +
+    ggplot2::geom_sf(
+      ggplot2::aes(fill = rr_group),
+      colour = "grey70",
+      linewidth = 0.25
+    ) +
+    ggplot2::scale_fill_manual(
+      values = rr_colours,
+      drop = TRUE,
+      name = "RR"
+    ) +
+    ggplot2::coord_sf(datum = NA, expand = FALSE) +
+    ggplot2::facet_wrap(ggplot2::vars(panel_rr)) +
+    ggplot2::guides(
+      fill = ggplot2::guide_legend(
+        ncol = 1,
+        byrow = TRUE,
+        title.position = "top",
+        title.hjust = 0
+      )
+    ) +
+    common_theme +
+    ggplot2::theme(
+      legend.position = "right",
+      legend.box.just = "top",
+      legend.box.margin = ggplot2::margin(t = 12)
+    )
+
+  probability_map <- ggplot2::ggplot(map_data) +
+    ggplot2::geom_sf(
+      ggplot2::aes(fill = exc_group),
+      colour = "grey70",
+      linewidth = 0.25
+    ) +
+    ggplot2::scale_fill_manual(
+      values = exc_colours,
+      drop = TRUE,
+      name = "P(RR > 1)"
+    ) +
+    ggplot2::coord_sf(datum = NA, expand = FALSE) +
+    ggplot2::facet_wrap(ggplot2::vars(panel_exc)) +
+    ggplot2::guides(
+      fill = ggplot2::guide_legend(
+        ncol = 1,
+        byrow = TRUE,
+        title.position = "top",
+        title.hjust = 0
+      )
+    ) +
+    common_theme +
+    ggplot2::theme(
+      legend.position = "right",
+      legend.box.just = "top",
+      legend.box.margin = ggplot2::margin(t = 12)
+    )
+
+  classification_map <- ggplot2::ggplot(map_data) +
+    ggplot2::geom_sf(
+      ggplot2::aes(fill = risk_class),
+      colour = "grey60",
+      linewidth = 0.3
+    ) +
+    ggplot2::geom_sf_text(
+      ggplot2::aes(label = nom.commune),
+      fun.geometry = sf::st_point_on_surface,
+      size = 2.2,
+      check_overlap = TRUE
+    ) +
+    ggplot2::scale_fill_manual(
+      values = risk_colours,
+      drop = TRUE,
+      name = "Classification"
+    ) +
+    ggplot2::coord_sf(datum = NA, expand = FALSE) +
+    ggplot2::facet_wrap(ggplot2::vars(panel_class)) +
+    common_theme +
+    ggplot2::theme(
+      legend.position = "right",
+      legend.box.just = "top",
+      legend.box.margin = ggplot2::margin(t = 12),
+      legend.title = ggplot2::element_text(size = 8),
+      legend.text = ggplot2::element_text(size = 7)
+    )
+
+  top_row <- gridExtra::arrangeGrob(
+    rr_map,
+    grid::nullGrob(),
+    probability_map,
+    ncol = 3,
+    widths = c(1, 0.06, 1)
+  )
+
+  bottom_row <- gridExtra::arrangeGrob(
+    grid::nullGrob(),
+    classification_map,
+    grid::nullGrob(),
+    ncol = 3,
+    # The classification legend is wider, so its container is slightly wider
+    # to keep the three actual map areas visually equal in size.
+    widths = c(0.23, 0.54, 0.23)
+  )
+
+  combined_map <- gridExtra::arrangeGrob(
+    top_row,
+    bottom_row,
+    ncol = 1,
+    heights = c(0.50, 0.50)
+  )
+
+  grDevices::pdf(
+    file = filename,
+    width = width_mm / 25.4,
+    height = height_mm / 25.4,
+    family = "Helvetica",
+    useDingbats = FALSE
+  )
+  grid::grid.newpage()
+  grid::grid.draw(combined_map)
+  grDevices::dev.off()
+
+  invisible(combined_map)
+}
+
+# Standalone standardized morbidity ratio map. The legend is placed in a
+# dedicated area to the right, so it never covers the municipality polygons.
+make_smr_figure <- function(
+  map_data,
+  filename,
+  width_mm = 132,
+  height_mm = 115
+) {
+  if (!"SMR" %in% names(map_data)) {
+    stop("The SMR column must be created before plotting.")
+  }
+
+  smr_map <- tm_shape(map_data) +
+    tm_polygons(
+      fill = "SMR",
+      fill.scale = tm_scale_intervals(
+        style = "pretty",
+        values = "brewer.yl_or_rd",
+        value.na = "#BDBDBD",
+        label.na = "Missing"
+      ),
+      fill.legend = tm_legend(
+        title = "SMR",
+        orientation = "portrait",
+        position = tm_pos_out("right", "center"),
+        title.size = 0.9,
+        text.size = 0.8,
+        frame = TRUE,
+        bg = TRUE,
+        bg.color = "white"
+      ),
+      col = "white",
+      lwd = 0.5
+    ) +
+    tm_text(
+      "nom.commune",
+      size = 0.45,
+      remove.overlap = TRUE
+    ) +
+    tm_layout(
+      frame = FALSE,
+      bg.color = "white",
+      outer.bg.color = "white",
+      inner.margins = c(0.02, 0.02, 0.02, 0.02),
+      outer.margins = c(0.01, 0.01, 0.01, 0.01)
+    )
+
+  tmap_save(
+    smr_map,
+    filename = filename,
+    width = width_mm,
+    height = height_mm,
+    units = "mm",
+    dpi = 600
+  )
+
+  invisible(smr_map)
+}
+
+# install.packages(
+#   "INLA",
+#   repos = c(
+#     getOption("repos"),
+#     INLA = "https://inla.r-inla-download.org/R/stable"
+#   ),
+#   dependencies = TRUE
+# )
 
 ######## Datasets #######
 # Socio-demographic sector dataset
@@ -517,10 +831,9 @@ fixed = res$summary.fixed
 # Creating table with main columns
 fixed_table = fixed %>%
   as.data.frame() %>%
-  select(mean, sd, `0.025quant`, `0.975quant`) %>%
+  select(mean, `0.025quant`, `0.975quant`) %>%
   rename(
-    Estimate = mean,
-    `Std. Error` = sd,
+    `Posterior mean` = mean,
     `2.5 %` = `0.025quant`,
     `97.5 %` = `0.975quant`
   ) %>%
@@ -542,120 +855,27 @@ map$LL = res$summary.fitted.values[, "0.025quant"]
 map$UL = res$summary.fitted.values[, "0.975quant"]
 
 # Exceedance probabilities for all communes
-c = 1
+rr_threshold <- 1
 map$exc = sapply(res$marginals.fitted.values,
-                 FUN = function(marg){1 - inla.pmarginal(q = c, marginal = marg)})
+                 FUN = function(marg){
+                   1 - inla.pmarginal(q = rr_threshold, marginal = marg)
+                 })
 
-# Contact RR map
-map_RR_contact = tm_shape(map) +
-  tm_polygons(
-    col = "RR",       
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "RR"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-
-# Exceedance probability
-map_exc_contact = tm_shape(map) +
-  tm_polygons(
-    col = "exc",    
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "P(RR > 1)"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-
-map$risk_significant <- ifelse(map$exc > 0.8, "High",
-                               ifelse(map$exc < 0.1, "Low",
-                                      "Not significant"))
-map$risk_significant = as.factor(map$risk_significant)
-# Significant risk map
-map_sig <- tm_shape(map) +
-  tm_polygons(col = "risk_significant",
-              palette = c("Low" = "blue",
-                          "Not significant" = "cyan",
-                          "High" = "red"),
-              title = "Risk") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE)
-
-
-tmap_rr_exc_sig_contact = 
-  tmap_arrange(
-    map_RR_contact,
-    map_exc_contact,
-    map_sig,
-    ncol = 2
-  )
-
-
-
-tmap_save(
-  tmap_rr_exc_sig_contact,
-  "Figure_RR_exc_contact.pdf",
-  width = 270,
-  height = 120,
-  units = "mm",
-  dpi = 600
+# Publication-style three-panel map
+figure_contact <- make_risk_figure(
+  map_data = map,
+  filename = "Figure_RR_exc_contact.pdf"
 )
+
+print(figure_contact)
 
 ######################################################
 ####### SMR calculation and visualization #######
 map$SMR = map$cas.contact / map$E
-# SMR map with tmap
-map_SMR_contact = tm_shape(map) +
-  tm_polygons(
-    col = "SMR",        # color according to SMR
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "SMR"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-# Saving figure 
-tmap_save(
-  map_SMR_contact,
-  filename = "Figure_SMR_contact.pdf",
-  width = 270,    # width in mm
-  height = 120,   # height in mm
-  units = "mm",
-  dpi = 600
+# The helper reserves a separate right-hand column for the legend.
+map_SMR_contact <- make_smr_figure(
+  map_data = map,
+  filename = "Figure_SMR_contact.pdf"
 )
 
 # Arboviruses
@@ -717,10 +937,9 @@ fixed = res$summary.fixed
 # Creating table with main columns
 fixed_table = fixed %>%
   as.data.frame() %>%
-  select(mean, sd, `0.025quant`, `0.975quant`) %>%
+  select(mean, `0.025quant`, `0.975quant`) %>%
   rename(
-    Estimate = mean,
-    `Std. Error` = sd,
+    `Posterior mean` = mean,
     `2.5 %` = `0.025quant`,
     `97.5 %` = `0.975quant`
   ) %>%
@@ -742,117 +961,27 @@ map$LL = res$summary.fitted.values[, "0.025quant"]
 map$UL = res$summary.fitted.values[, "0.975quant"]
 
 # Exceedance probabilities for all communes
-c = 1
+rr_threshold <- 1
 map$exc = sapply(res$marginals.fitted.values,
-                 FUN = function(marg){1 - inla.pmarginal(q = c, marginal = marg)})
+                 FUN = function(marg){
+                   1 - inla.pmarginal(q = rr_threshold, marginal = marg)
+                 })
 
-# Water RR map
-map_RR_moustique = tm_shape(map) +
-  tm_polygons(
-    col = "RR",   
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "RR"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-
-# Exceedance probability
-map_exc_moustique = tm_shape(map) +
-  tm_polygons(
-    col = "exc",      
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "P(RR > 1)"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-
-map$risk_significant <- ifelse(map$exc > 0.8, "High",
-                               ifelse(map$exc < 0.1, "Low",
-                                      "Not significant"))
-map$risk_significant = as.factor(map$risk_significant)
-# Significant risk map
-map_sig <- tm_shape(map) +
-  tm_polygons(col = "risk_significant",
-              palette = c("Low" = "blue",
-                          "Not significant" = "cyan",
-                          "High" = "red"),
-              title = "Risk") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE)
-
-tmap_rr_exc_sig_moustique = 
-  tmap_arrange(
-    map_RR_moustique,
-    map_exc_moustique,
-    map_sig,
-    ncol = 2
-  )
-
-tmap_save(
-  tmap_rr_exc_sig_moustique,
-  "Figure_RR_exc_moustique.pdf",
-  width = 270,
-  height = 120,
-  units = "mm",
-  dpi = 600
+# Publication-style three-panel map
+figure_moustique <- make_risk_figure(
+  map_data = map,
+  filename = "Figure_RR_exc_moustique.pdf"
 )
+
+print(figure_moustique)
 
 ######################################################
 ####### SMR calculation and visualization #######
 map$SMR = map$cas.moustique / map$E
-# SMR map with tmap
-map_SMR_moustique = tm_shape(map) +
-  tm_polygons(
-    col = "SMR",        # color according to SMR
-    palette = "Reds",   # red palette for visualizing risk
-    border.col = "white",
-    lwd = 0.3,
-    title = "SMR"
-  ) +
-  tm_text(
-    "nom.commune",
-    size = 0.4,
-    remove.overlap = TRUE
-  ) +
-  tm_layout(
-    legend.outside = TRUE,
-    frame = TRUE,        # adds a frame around the map
-    frame.lwd = 2,       # frame thickness
-    frame.col = "red"    # frame color
-  )
-
-# Saving figure
-tmap_save(
-  map_SMR_moustique,
-  filename = "Figure_SMR_moustique.pdf",
-  width = 270,    # width in mm
-  height = 120,   # height in mm
-  units = "mm",
-  dpi = 600
+# The helper reserves a separate right-hand column for the legend.
+map_SMR_moustique <- make_smr_figure(
+  map_data = map,
+  filename = "Figure_SMR_moustique.pdf"
 )
 ######################################################
 
@@ -909,8 +1038,12 @@ res = inla(formula1, family = "poisson", data = map, E = E,
 # Fixed effects results
 fixed_table = res$summary.fixed %>%
   as.data.frame() %>%
-  select(mean, sd, `0.025quant`, `0.975quant`) %>%
-  rename(Estimate = mean, `Std. Error` = sd, `2.5 %` = `0.025quant`, `97.5 %` = `0.975quant`) %>%
+  select(mean, `0.025quant`, `0.975quant`) %>%
+  rename(
+    `Posterior mean` = mean,
+    `2.5 %` = `0.025quant`,
+    `97.5 %` = `0.975quant`
+  ) %>%
   mutate(across(where(is.numeric), ~round(., 3)))
 
 kable(fixed_table, format = "latex", booktabs = TRUE, caption = "Fixed Effects from Bayesian Hierarchical Model")
@@ -919,67 +1052,25 @@ kable(fixed_table, format = "latex", booktabs = TRUE, caption = "Fixed Effects f
 map$RR <- res$summary.fitted.values[, "mean"]
 map$LL <- res$summary.fitted.values[, "0.025quant"]
 map$UL <- res$summary.fitted.values[, "0.975quant"]
-c = 1
-map$exc <- sapply(res$marginals.fitted.values, function(marg) 1 - inla.pmarginal(q = c, marginal = marg))
-
-# RR and exceedance probability mapping
-map_RR_hydrique1 <- tm_shape(map) +
-  tm_polygons(col = "RR", palette = "Reds", border.col = "white", lwd = 0.3, title = "RR") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE, frame = TRUE, frame.lwd = 2, frame.col = "red")
-
-map_exc_hydrique1 <- tm_shape(map) +
-  tm_polygons(col = "exc", palette = "Reds", border.col = "white", lwd = 0.3, title = "P(RR > 1)") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE, frame = TRUE, frame.lwd = 2, frame.col = "red")
+rr_threshold <- 1
+map$exc <- sapply(
+  res$marginals.fitted.values,
+  function(marg) {
+    1 - inla.pmarginal(q = rr_threshold, marginal = marg)
+  }
+)
 
 # ======= SMR ======= #
 map$SMR <- map$cas.hydrique1 / map$E
-
-map_SMR_hydrique1 <- tm_shape(map) +
-  tm_polygons(col = "SMR", palette = "Reds", border.col = "white", lwd = 0.3, title = "SMR") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE, frame = TRUE, frame.lwd = 2, frame.col = "red")
-
-
-
-map$risk_significant <- ifelse(map$exc > 0.8, "High",
-                               ifelse(map$exc < 0.1, "Low",
-                                      "Not significant"))
-map$risk_significant = as.factor(map$risk_significant)
-# Significant risk map
-map_sig <- tm_shape(map) +
-  tm_polygons(col = "risk_significant",
-              palette = c("Low" = "blue",
-                          "Not significant" = "cyan",
-                          "High" = "red"),
-              title = "Risk") +
-  tm_text("nom.commune", size = 0.4, remove.overlap = TRUE) +
-  tm_layout(legend.outside = TRUE)
-
-tmap_rr_exc_sig_hydrique1 = 
-  tmap_arrange(
-    map_RR_hydrique1,
-    map_exc_hydrique1,
-    map_sig,
-    
-    ncol = 2
-  )
-
-tmap_save(
-  tmap_rr_exc_sig_hydrique1,
-  "Figure_RR_exc_hydrique1.pdf",
-  width = 270,
-  height = 120,
-  units = "mm",
-  dpi = 600
+map_SMR_hydrique1 <- make_smr_figure(
+  map_data = map,
+  filename = "Figure_SMR_hydrique1.pdf"
 )
 
-tmap_save(
-  map_SMR_hydrique1,
-  "Figure_SMR_hydrique1.pdf",
-  width = 270,
-  height = 120,
-  units = "mm",
-  dpi = 600
+# Publication-style three-panel map
+figure_hydrique1 <- make_risk_figure(
+  map_data = map,
+  filename = "Figure_RR_exc_hydrique1.pdf"
 )
+
+print(figure_hydrique1)
